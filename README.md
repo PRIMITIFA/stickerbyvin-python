@@ -2,7 +2,7 @@
 
 Python client for the [StickerByVIN window sticker API](https://stickerbyvin.com/developers). Give it a VIN and it returns the **original Monroney window sticker** as JSON: total MSRP, base price, every option and package with its price, colours, fuel economy, standard equipment, the factory paint code and a link to the original PDF. It has no dependencies and uses only the standard library.
 
-**Get a free API key (50 calls a month) at [stickerbyvin.com/developers](https://stickerbyvin.com/developers).**
+**Get a free API key (100 calls a month) at [stickerbyvin.com/developers](https://stickerbyvin.com/developers).**
 
 ```bash
 pip install stickerbyvin
@@ -24,7 +24,7 @@ print("Original sticker on file:", avail["originalSticker"]["onFile"])
 
 if avail["originalSticker"]["onFile"]:
     try:
-        s = sbv.sticker(vin)           # Starter plan and above
+        s = sbv.sticker(vin)           # paid plan or prepaid balance
         print("Total MSRP:", s["sticker"]["totalMsrp"])
         for o in s["sticker"]["options"]:
             print(f'  {o["name"]}: {o["priceText"]}')
@@ -55,10 +55,14 @@ Total MSRP: 72550
 |---|---|---|
 | `availability(vin)` | `GET /api/v1/availability`: decode + whether the original sticker is on file | All |
 | `decode(vin)` | `GET /api/v1/decode`: year, make, model, trim, engine, plant | All |
-| `sticker(vin)` | `GET /api/v1/sticker`: parsed original sticker + paint code + 1-hour PDF link | Starter+ |
-| `sticker_pdf(vin, path)` | Same as `sticker`, then saves the PDF | Starter+ |
+| `sticker(vin)` | `GET /api/v1/sticker`: parsed original sticker + paint code + 1-hour PDF link | Paid plan or balance |
+| `sticker_pdf(vin, path)` | Same as `sticker`, then saves the PDF | Paid plan or balance |
 
 Errors raise `StickerByVINError` with `.status`, `.code` and `.message`. Plans, coverage and the full response format: **https://stickerbyvin.com/developers**. OpenAPI spec: https://stickerbyvin.com/openapi.json.
+
+## Prices
+
+Checking a car is free (100 calls a month). For the sticker itself, add $10 or more to a prepaid balance and pay $2 a sticker, or take a plan from $49 a month for 1,000 calls. Both are on your [key page](https://stickerbyvin.com/developers/key). No sticker for a VIN means no charge from the balance.
 
 ## Coverage
 
